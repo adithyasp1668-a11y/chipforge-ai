@@ -1,0 +1,22 @@
+digraph chipforge {
+ graph [bgcolor="#f7f9fc",pad=0.45,nodesep=0.48,ranksep=0.62,rankdir=TB]
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=13,margin="0.23,0.16",color="#c9d6e7",fillcolor="#ffffff",fontcolor="#152338"]
+ edge [color="#687c9b",fontname="DejaVu Sans",fontsize=11,fontcolor="#425475",arrowsize=0.75]
+ browser [label="Engineer in the browser\nReact + CodeMirror",fillcolor="#182940",fontcolor="white"]
+ studio [label="Studio · FastAPI\nSession, project access and AI requests",fillcolor="#ffe8dc",color="#f79061"]
+ firebase [label="Firebase Authentication\nEmail and password"]
+ agnes [label="Agnes AI\nRequirements, RTL, repair and explanation"]
+ db [label="SQLite volume\nSaved versions by account"]
+ runner [label="Private runner\nTemporary workspace and process limits",fillcolor="#e5efff"]
+ sim [label="Icarus + Python\nSamples and independent oracle"]
+ synth [label="Yosys + Graphviz\nEquivalence, cells and diagrams"]
+ lint [label="Verilator\nLint diagnostics"]
+ browser->studio [dir=both,label="  Session cookie, designs and results"]
+ studio->firebase [label="  Sign-in"]
+ studio->agnes [label="  Selected context"]
+ studio->db [label="  Account ID"]
+ studio->runner [dir=both,label="  Contract name and RTL / evidence",minlen=2]
+ runner->sim
+ runner->synth
+ runner->lint
+}

@@ -1,0 +1,659 @@
+{
+  "summary": {
+    "reference_samples": 2439,
+    "faults": 22,
+    "compiler_rejections": 0,
+    "simulation_detections": 21,
+    "combined_detections": 22,
+    "median_tools_ms": 1709
+  },
+  "runs": [
+    {
+      "circuit": "4-bit counter",
+      "variant": "code",
+      "compiled": true,
+      "samples": 22,
+      "passed": 22,
+      "formal": "Bounded pass",
+      "tools_ms": 2202,
+      "first_failure": null
+    },
+    {
+      "circuit": "4-bit counter",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 22,
+      "passed": 3,
+      "formal": "Counterexample",
+      "tools_ms": 1678,
+      "first_failure": {
+        "ns": 26,
+        "inputs": {
+          "reset": 0,
+          "enable": 0
+        },
+        "check": "Hold",
+        "expected": 1,
+        "actual": "2",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "Full adder",
+      "variant": "code",
+      "compiled": true,
+      "samples": 8,
+      "passed": 8,
+      "formal": "Equivalent",
+      "tools_ms": 2883,
+      "first_failure": null
+    },
+    {
+      "circuit": "Full adder",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 8,
+      "passed": 4,
+      "formal": "Counterexample",
+      "tools_ms": 3760,
+      "first_failure": {
+        "ns": 16,
+        "inputs": {
+          "a": 0,
+          "b": 0,
+          "cin": 1
+        },
+        "check": "Sum and carry",
+        "expected": 1,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "Half adder",
+      "variant": "code",
+      "compiled": true,
+      "samples": 4,
+      "passed": 4,
+      "formal": "Equivalent",
+      "tools_ms": 8537,
+      "first_failure": null
+    },
+    {
+      "circuit": "Half adder",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 4,
+      "passed": 3,
+      "formal": "Counterexample",
+      "tools_ms": 2954,
+      "first_failure": {
+        "ns": 36,
+        "inputs": {
+          "a": 1,
+          "b": 1
+        },
+        "check": "Sum and carry",
+        "expected": 2,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "4-bit adder",
+      "variant": "code",
+      "compiled": true,
+      "samples": 512,
+      "passed": 512,
+      "formal": "Equivalent",
+      "tools_ms": 3046,
+      "first_failure": null
+    },
+    {
+      "circuit": "4-bit adder",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 512,
+      "passed": 256,
+      "formal": "Counterexample",
+      "tools_ms": 2258,
+      "first_failure": {
+        "ns": 16,
+        "inputs": {
+          "a": 0,
+          "b": 0,
+          "cin": 1
+        },
+        "check": "Sum and carry",
+        "expected": 1,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "XOR gate",
+      "variant": "code",
+      "compiled": true,
+      "samples": 4,
+      "passed": 4,
+      "formal": "Equivalent",
+      "tools_ms": 1646,
+      "first_failure": null
+    },
+    {
+      "circuit": "XOR gate",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 4,
+      "passed": 3,
+      "formal": "Counterexample",
+      "tools_ms": 1491,
+      "first_failure": {
+        "ns": 36,
+        "inputs": {
+          "a": 1,
+          "b": 1
+        },
+        "check": "Parity",
+        "expected": 0,
+        "actual": "1",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "4:1 multiplexer",
+      "variant": "code",
+      "compiled": true,
+      "samples": 64,
+      "passed": 64,
+      "formal": "Equivalent",
+      "tools_ms": 1384,
+      "first_failure": null
+    },
+    {
+      "circuit": "4:1 multiplexer",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 64,
+      "passed": 40,
+      "formal": "Counterexample",
+      "tools_ms": 1479,
+      "first_failure": {
+        "ns": 56,
+        "inputs": {
+          "data": 1,
+          "sel": 1
+        },
+        "check": "Select",
+        "expected": 0,
+        "actual": "1",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "D flip-flop",
+      "variant": "code",
+      "compiled": true,
+      "samples": 6,
+      "passed": 6,
+      "formal": "Bounded pass",
+      "tools_ms": 1694,
+      "first_failure": null
+    },
+    {
+      "circuit": "D flip-flop",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 6,
+      "passed": 0,
+      "formal": "Counterexample",
+      "tools_ms": 1589,
+      "first_failure": {
+        "ns": 6,
+        "inputs": {
+          "d": 0
+        },
+        "check": "Capture",
+        "expected": 0,
+        "actual": "1",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "4-bit ALU",
+      "variant": "code",
+      "compiled": true,
+      "samples": 1024,
+      "passed": 1024,
+      "formal": "Equivalent",
+      "tools_ms": 1442,
+      "first_failure": null
+    },
+    {
+      "circuit": "4-bit ALU",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 1024,
+      "passed": 800,
+      "formal": "Counterexample",
+      "tools_ms": 1190,
+      "first_failure": {
+        "ns": 56,
+        "inputs": {
+          "a": 0,
+          "b": 1,
+          "op": 1
+        },
+        "check": "Subtract",
+        "expected": 15,
+        "actual": "1",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "2-bit counter",
+      "variant": "code",
+      "compiled": true,
+      "samples": 9,
+      "passed": 9,
+      "formal": "Bounded pass",
+      "tools_ms": 1053,
+      "first_failure": null
+    },
+    {
+      "circuit": "2-bit counter",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 9,
+      "passed": 4,
+      "formal": "Counterexample",
+      "tools_ms": 1061,
+      "first_failure": {
+        "ns": 16,
+        "inputs": {
+          "reset": 0,
+          "enable": 0
+        },
+        "check": "Hold",
+        "expected": 0,
+        "actual": "1",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "8-bit counter",
+      "variant": "code",
+      "compiled": true,
+      "samples": 261,
+      "passed": 261,
+      "formal": "Bounded pass",
+      "tools_ms": 1156,
+      "first_failure": null
+    },
+    {
+      "circuit": "8-bit counter",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 261,
+      "passed": 4,
+      "formal": "Counterexample",
+      "tools_ms": 1615,
+      "first_failure": {
+        "ns": 16,
+        "inputs": {
+          "reset": 0,
+          "enable": 0
+        },
+        "check": "Hold",
+        "expected": 0,
+        "actual": "1",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "4-bit shift register",
+      "variant": "code",
+      "compiled": true,
+      "samples": 34,
+      "passed": 34,
+      "formal": "Bounded pass",
+      "tools_ms": 1730,
+      "first_failure": null
+    },
+    {
+      "circuit": "4-bit shift register",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 34,
+      "passed": 2,
+      "formal": "Counterexample",
+      "tools_ms": 1863,
+      "first_failure": {
+        "ns": 16,
+        "inputs": {
+          "reset": 0,
+          "enable": 1,
+          "din": 1
+        },
+        "check": "Shift",
+        "expected": 1,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "4-bit shift register",
+      "variant": "hiddenFault",
+      "compiled": true,
+      "samples": 34,
+      "passed": 34,
+      "formal": "Counterexample",
+      "tools_ms": 1776,
+      "first_failure": null
+    },
+    {
+      "circuit": "8-bit shift register",
+      "variant": "code",
+      "compiled": true,
+      "samples": 34,
+      "passed": 34,
+      "formal": "Bounded pass",
+      "tools_ms": 1625,
+      "first_failure": null
+    },
+    {
+      "circuit": "8-bit shift register",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 34,
+      "passed": 2,
+      "formal": "Counterexample",
+      "tools_ms": 1724,
+      "first_failure": {
+        "ns": 16,
+        "inputs": {
+          "reset": 0,
+          "enable": 1,
+          "din": 1
+        },
+        "check": "Shift",
+        "expected": 1,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "16-bit shift register",
+      "variant": "code",
+      "compiled": true,
+      "samples": 34,
+      "passed": 34,
+      "formal": "Bounded pass",
+      "tools_ms": 2059,
+      "first_failure": null
+    },
+    {
+      "circuit": "16-bit shift register",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 34,
+      "passed": 2,
+      "formal": "Counterexample",
+      "tools_ms": 2560,
+      "first_failure": {
+        "ns": 16,
+        "inputs": {
+          "reset": 0,
+          "enable": 1,
+          "din": 1
+        },
+        "check": "Shift",
+        "expected": 1,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "2-bit decoder",
+      "variant": "code",
+      "compiled": true,
+      "samples": 8,
+      "passed": 8,
+      "formal": "Equivalent",
+      "tools_ms": 2111,
+      "first_failure": null
+    },
+    {
+      "circuit": "2-bit decoder",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 8,
+      "passed": 5,
+      "formal": "Counterexample",
+      "tools_ms": 1744,
+      "first_failure": {
+        "ns": 56,
+        "inputs": {
+          "enable": 1,
+          "sel": 1
+        },
+        "check": "Select",
+        "expected": 2,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "3-bit decoder",
+      "variant": "code",
+      "compiled": true,
+      "samples": 16,
+      "passed": 16,
+      "formal": "Equivalent",
+      "tools_ms": 1899,
+      "first_failure": null
+    },
+    {
+      "circuit": "3-bit decoder",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 16,
+      "passed": 9,
+      "formal": "Counterexample",
+      "tools_ms": 1629,
+      "first_failure": {
+        "ns": 96,
+        "inputs": {
+          "enable": 1,
+          "sel": 1
+        },
+        "check": "Select",
+        "expected": 2,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "4-bit decoder",
+      "variant": "code",
+      "compiled": true,
+      "samples": 32,
+      "passed": 32,
+      "formal": "Equivalent",
+      "tools_ms": 1613,
+      "first_failure": null
+    },
+    {
+      "circuit": "4-bit decoder",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 32,
+      "passed": 17,
+      "formal": "Counterexample",
+      "tools_ms": 1771,
+      "first_failure": {
+        "ns": 176,
+        "inputs": {
+          "enable": 1,
+          "sel": 1
+        },
+        "check": "Select",
+        "expected": 2,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "4-bit priority encoder",
+      "variant": "code",
+      "compiled": true,
+      "samples": 16,
+      "passed": 16,
+      "formal": "Equivalent",
+      "tools_ms": 1473,
+      "first_failure": null
+    },
+    {
+      "circuit": "4-bit priority encoder",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 16,
+      "passed": 15,
+      "formal": "Counterexample",
+      "tools_ms": 1524,
+      "first_failure": {
+        "ns": 16,
+        "inputs": {
+          "data": 1
+        },
+        "check": "Priority",
+        "expected": 4,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "8-bit priority encoder",
+      "variant": "code",
+      "compiled": true,
+      "samples": 256,
+      "passed": 256,
+      "formal": "Equivalent",
+      "tools_ms": 1498,
+      "first_failure": null
+    },
+    {
+      "circuit": "8-bit priority encoder",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 256,
+      "passed": 255,
+      "formal": "Counterexample",
+      "tools_ms": 1500,
+      "first_failure": {
+        "ns": 16,
+        "inputs": {
+          "data": 1
+        },
+        "check": "Priority",
+        "expected": 8,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "101 detector FSM",
+      "variant": "code",
+      "compiled": true,
+      "samples": 27,
+      "passed": 27,
+      "formal": "Bounded pass",
+      "tools_ms": 1709,
+      "first_failure": null
+    },
+    {
+      "circuit": "101 detector FSM",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 27,
+      "passed": 24,
+      "formal": "Counterexample",
+      "tools_ms": 1378,
+      "first_failure": {
+        "ns": 56,
+        "inputs": {
+          "reset": 0,
+          "din": 1
+        },
+        "check": "Detect",
+        "expected": 1,
+        "actual": "0",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "4-bit FIFO",
+      "variant": "code",
+      "compiled": true,
+      "samples": 34,
+      "passed": 34,
+      "formal": "Bounded pass",
+      "tools_ms": 2433,
+      "first_failure": null
+    },
+    {
+      "circuit": "4-bit FIFO",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 34,
+      "passed": 28,
+      "formal": "Counterexample",
+      "tools_ms": 2302,
+      "first_failure": {
+        "ns": 76,
+        "inputs": {
+          "reset": 0,
+          "wr": 1,
+          "rd": 1,
+          "din": 14
+        },
+        "check": "Both",
+        "expected": 34,
+        "actual": "2",
+        "ok": false
+      }
+    },
+    {
+      "circuit": "8-bit FIFO",
+      "variant": "code",
+      "compiled": true,
+      "samples": 34,
+      "passed": 34,
+      "formal": "Bounded pass",
+      "tools_ms": 2990,
+      "first_failure": null
+    },
+    {
+      "circuit": "8-bit FIFO",
+      "variant": "faulty",
+      "compiled": true,
+      "samples": 34,
+      "passed": 28,
+      "formal": "Counterexample",
+      "tools_ms": 3314,
+      "first_failure": {
+        "ns": 76,
+        "inputs": {
+          "reset": 0,
+          "wr": 1,
+          "rd": 1,
+          "din": 78
+        },
+        "check": "Both",
+        "expected": 546,
+        "actual": "34",
+        "ok": false
+      }
+    }
+  ]
+}

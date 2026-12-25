@@ -1,0 +1,1 @@
+The first unassisted Agnes candidate for each exact contract is the single-shot baseline. A failure allows one feedback-based retry using the same model and vectors. Compare designs passing all checks, total elapsed API and verification time, tokens and charges. Count every error and retain failed attempts. The local seeded fault experiment separately tests the checker.

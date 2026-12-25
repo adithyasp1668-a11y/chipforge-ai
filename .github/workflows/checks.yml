@@ -1,0 +1,22 @@
+name: ChipForge checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - run: docker compose up --build -d --wait
+      - run: docker compose exec -T studio python3 -m unittest discover -s backend/tests
+      - run: docker compose exec -T -w /app runner python3 -m unittest discover -s verification/test_suites
+        working-directory: .
+      - run: python3 tests/smoke.py
+      - if: always()
+        run: docker compose down

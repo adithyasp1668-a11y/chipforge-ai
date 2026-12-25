@@ -1,0 +1,380 @@
+[
+  {
+    "name": "4-bit counter",
+    "spec": "Build a 4-bit up counter. On rising clk, synchronous active-high reset clears q, otherwise increment when enable is high. Hold when disabled and wrap after 15.",
+    "attempts": [
+      {
+        "passed": 3,
+        "total": 22,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 22,
+        "total": 22,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "Full adder",
+    "spec": "Add unsigned 1-bit a and b plus carry input cin. Return the full result including carry in q.",
+    "attempts": [
+      {
+        "passed": 4,
+        "total": 8,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 8,
+        "total": 8,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "Half adder",
+    "spec": "Add unsigned 1-bit a and b. Return the full result including carry in q.",
+    "attempts": [
+      {
+        "passed": 3,
+        "total": 4,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 4,
+        "total": 4,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "4-bit adder",
+    "spec": "Add unsigned 4-bit a and b plus carry input cin. Return the full result including carry in q.",
+    "attempts": [
+      {
+        "passed": 256,
+        "total": 512,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 512,
+        "total": 512,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "XOR gate",
+    "spec": "Output q high exactly when a and b differ.",
+    "attempts": [
+      {
+        "passed": 3,
+        "total": 4,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 4,
+        "total": 4,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "4:1 multiplexer",
+    "spec": "Select bit sel of data, with index 0 selecting the least significant bit.",
+    "attempts": [
+      {
+        "passed": 40,
+        "total": 64,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 64,
+        "total": 64,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "D flip-flop",
+    "spec": "Capture d into q at each rising edge of clk.",
+    "attempts": [
+      {
+        "passed": 0,
+        "total": 6,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 6,
+        "total": 6,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "4-bit ALU",
+    "spec": "Unsigned 4-bit ALU with op 0 add, 1 subtract, 2 AND, 3 OR. Wrap modulo 16.",
+    "attempts": [
+      {
+        "passed": 800,
+        "total": 1024,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 1024,
+        "total": 1024,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "2-bit counter",
+    "spec": "2-bit up counter. Rising clk, synchronous active-high reset to zero, increment if enabled else hold. Wrap after 3.",
+    "attempts": [
+      {
+        "passed": 4,
+        "total": 9,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 9,
+        "total": 9,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "8-bit counter",
+    "spec": "8-bit up counter. Rising clk, synchronous active-high reset to zero, increment if enabled else hold. Wrap after 255.",
+    "attempts": [
+      {
+        "passed": 4,
+        "total": 261,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 261,
+        "total": 261,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "4-bit shift register",
+    "spec": "4-bit serial-in parallel-out. At rising clk active-high synchronous reset clears q, otherwise enable shifts left and inserts din at bit 0, else hold.",
+    "attempts": [
+      {
+        "passed": 2,
+        "total": 34,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 34,
+        "total": 34,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "8-bit shift register",
+    "spec": "8-bit serial-in parallel-out. At rising clk active-high synchronous reset clears q, otherwise enable shifts left and inserts din at bit 0, else hold.",
+    "attempts": [
+      {
+        "passed": 2,
+        "total": 34,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 34,
+        "total": 34,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "16-bit shift register",
+    "spec": "16-bit serial-in parallel-out. At rising clk active-high synchronous reset clears q, otherwise enable shifts left and inserts din at bit 0, else hold.",
+    "attempts": [
+      {
+        "passed": 2,
+        "total": 34,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 34,
+        "total": 34,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "2-bit decoder",
+    "spec": "Decode 2-bit sel to a 4-bit one-hot q. Set bit sel when enabled, otherwise zero.",
+    "attempts": [
+      {
+        "passed": 5,
+        "total": 8,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 8,
+        "total": 8,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "3-bit decoder",
+    "spec": "Decode 3-bit sel to a 8-bit one-hot q. Set bit sel when enabled, otherwise zero.",
+    "attempts": [
+      {
+        "passed": 9,
+        "total": 16,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 16,
+        "total": 16,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "4-bit decoder",
+    "spec": "Decode 4-bit sel to a 16-bit one-hot q. Set bit sel when enabled, otherwise zero.",
+    "attempts": [
+      {
+        "passed": 17,
+        "total": 32,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 32,
+        "total": 32,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "4-bit priority encoder",
+    "spec": "Encode highest asserted bit of 4-bit data. q packs valid above the binary index. Zero input produces zero.",
+    "attempts": [
+      {
+        "passed": 15,
+        "total": 16,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 16,
+        "total": 16,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "8-bit priority encoder",
+    "spec": "Encode highest asserted bit of 8-bit data. q packs valid above the binary index. Zero input produces zero.",
+    "attempts": [
+      {
+        "passed": 255,
+        "total": 256,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 256,
+        "total": 256,
+        "formal": "Equivalent",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "101 detector FSM",
+    "spec": "Moore FSM for overlapping 101 on serial din. Rising clk, synchronous active-high reset to idle. q high after sampling the final 1 for one cycle.",
+    "attempts": [
+      {
+        "passed": 24,
+        "total": 27,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 27,
+        "total": 27,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "4-bit FIFO",
+    "spec": "Depth 4, 4-bit first-word-visible FIFO. Rising clk, synchronous active-high reset empties. Pop rd before push wr of din. Ignore underflow and overflow. q packs full, empty, head MSB to LSB. Empty head is zero.",
+    "attempts": [
+      {
+        "passed": 28,
+        "total": 34,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 34,
+        "total": 34,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  },
+  {
+    "name": "8-bit FIFO",
+    "spec": "Depth 4, 8-bit first-word-visible FIFO. Rising clk, synchronous active-high reset empties. Pop rd before push wr of din. Ignore underflow and overflow. q packs full, empty, head MSB to LSB. Empty head is zero.",
+    "attempts": [
+      {
+        "passed": 28,
+        "total": 34,
+        "formal": "Counterexample",
+        "variant": "faulty"
+      },
+      {
+        "passed": 34,
+        "total": 34,
+        "formal": "Bounded pass",
+        "variant": "code"
+      }
+    ]
+  }
+]

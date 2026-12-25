@@ -1,0 +1,138 @@
+.entry {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  min-height: 100dvh;
+  background: white;
+}
+.visual {
+  color: #f2f6ff;
+  background-color: #101a2a;
+  background-image:
+    linear-gradient(#48597718 1px, transparent 1px),
+    linear-gradient(90deg, #48597718 1px, transparent 1px),
+    radial-gradient(ellipse at 80% 25%, #26335a, transparent 65%);
+  background-size:
+    36px 36px,
+    36px 36px,
+    cover;
+  padding: 6vh 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+.visual h1 {
+  font-size: clamp(50px, 6.4vw, 114px);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+  margin: 24px 0;
+}
+.visual em {
+  color: #ff7448;
+}
+.visual strong {
+  font-size: 25px;
+}
+.visual p {
+  color: #ccd5e7;
+  font-size: 17px;
+  max-width: 430px;
+}
+.visual small {
+  font: 12px monospace;
+  color: #b7c3d9;
+  letter-spacing: 2px;
+}
+.visual svg {
+  width: 100%;
+  max-width: 750px;
+}
+.formside {
+  display: grid;
+  place-items: center;
+  padding: 36px;
+}
+.access {
+  width: min(100%, 410px);
+}
+.access h1 {
+  font-size: 33px;
+  line-height: 1.15;
+}
+.access p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.keyicon {
+  display: inline-flex;
+  padding: 13px;
+  border-radius: 14px;
+  background: #fff0e8;
+  color: #ed4b20;
+  margin-bottom: 20px;
+}
+.keyicon svg {
+  width: 24px;
+  height: 24px;
+}
+.access input {
+  padding: 14px 16px;
+  border: 1px solid #cdd4de;
+  border-radius: 9px;
+  width: 100%;
+  background: #fbfcff;
+}
+.access input:focus {
+  outline: 2px solid #fb7649;
+}
+.access label {
+  font-weight: 600;
+  font-size: 14px;
+}
+.pass {
+  position: relative;
+}
+.pass input {
+  padding-right: 48px;
+}
+.pass button {
+  position: absolute;
+  right: 2px;
+  top: 5px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.access .accent {
+  margin-top: 20px;
+  width: 100%;
+  padding: 15px;
+  font-size: 15px;
+}
+.linkBtn {
+  color: #af3410;
+  border: none;
+  background: none;
+  box-shadow: none;
+  padding: 12px 0 4px;
+}
+.linkBtn:hover {
+  background: none;
+  text-decoration: underline;
+}
+@media (max-width: 840px) {
+  .entry {
+    display: block;
+  }
+  .visual {
+    padding: 24px;
+  }
+  .visual .intro,
+  .visual > svg,
+  .visual > small {
+    display: none;
+  }
+  .formside {
+    padding: 44px 24px;
+  }
+}

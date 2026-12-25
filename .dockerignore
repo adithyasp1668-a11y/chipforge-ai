@@ -1,0 +1,11 @@
+.env
+**/.env
+**/node_modules
+**/__pycache__
+*.sqlite
+benchmarks/results/live.json
+.git
+*.pem
+**/*serviceAccount*.json
+**/*firebase-adminsdk*.json
+**/.env.*
