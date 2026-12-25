@@ -139,3 +139,5 @@ The named projects volume survives docker compose down. Avoid the -v flag if you
 ## Development
 
 Use Node 22.12+ or 24 for frontend changes. Run npm ci and npm run build in frontend. Run docker compose up -d --build --wait from the root. For hot reload, npm run dev proxies both /api and /auth to port 8081. The Docker images use Debian packages. Python dependencies for native development are in backend/requirements.txt. Native execution provides no container isolation. The GitHub Actions workflow runs builds, unit tests and local smoke tests without production credentials.
+
+Website Link:https://chipforge-ai-nnia.vercel.app/
