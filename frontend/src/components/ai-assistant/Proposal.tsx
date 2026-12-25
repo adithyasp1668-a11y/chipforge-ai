@@ -1,6 +1,7 @@
+import RepairReview from "./RepairReview";
 import Panel from "../ui/Panel";
 import { useState } from "react";
-export default function Proposal({ old, proposal, close, accept }: any) {
+export default function Proposal({ old, proposal, close, accept, name, before, feedback }: any) {
   const [split, toggle] = useState(false);
   return (
     <Panel
@@ -15,6 +16,7 @@ export default function Proposal({ old, proposal, close, accept }: any) {
         {proposal.model} · {proposal.ms} ms ·{" "}
         {proposal.usage?.total_tokens ?? "Unknown"} tokens
       </p>
+      {!!proposal.repair && <RepairReview {...{name, before, feedback, old, proposal, accept}} />}
       <button onClick={() => toggle(!split)}>
         {split ? "Highlighted changes" : "Side by side"}
       </button>
@@ -49,9 +51,7 @@ export default function Proposal({ old, proposal, close, accept }: any) {
             : "No changes to RTL."}
         </pre>
       )}
-      <button className="accent" onClick={accept}>
-        {proposal.repair ? "Accept and verify" : "Accept into editor"}
-      </button>{" "}
+      {!proposal.repair && <button className="accent" onClick={() => accept()}>Accept into editor</button>}{" "}
       <button onClick={close}>Discard</button>
     </Panel>
   );

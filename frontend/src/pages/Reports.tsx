@@ -28,6 +28,11 @@ export default function Reports({ data }: any) {
             Export JSON
           </button>{" "}
           <button onClick={() => window.print()}>Print / Save PDF</button>
+          {data.ai?.repairReport && <>
+            <h3>Repair evidence</h3>
+            <p>{data.ai.repairReport.before} → {data.ai.repairReport.after}</p>
+            {data.ai.repairReport.analysis && <p style={{whiteSpace:"pre-wrap"}}>Agnes review · {data.ai.repairReport.analysis}</p>}
+          </>}
           <h3>Tested revision</h3>
           {data.ai && (
             <p>

@@ -528,6 +528,9 @@ export default function Workspace({ cfg, project, setReport }: any) {
       </section>
       {proposal && (
         <Proposal
+          name={name}
+          before={r}
+          feedback={feedback}
           old={code}
           proposal={proposal}
           close={() => {
@@ -535,11 +538,12 @@ export default function Workspace({ cfg, project, setReport }: any) {
               repairs.current[proposal.repair - 1].decision = "Discarded";
             propose(null);
           }}
-          accept={() => {
+          accept={(repairReport) => {
             if (proposal.repair)
               repairs.current[proposal.repair - 1].decision = "Accepted";
             replace(proposal.code, "Agnes proposal", {
               ...proposal,
+              repairReport,
               instructions: notes,
               previous: code,
               feedback,
