@@ -1,0 +1,16 @@
+digraph Cloud {
+graph [rankdir=LR,bgcolor="#f6f9ff",pad=0.35,nodesep=.37,ranksep=.45]
+node [shape=box,style="rounded,filled",color="#ccd8ec",fillcolor=white,fontname="DejaVu Sans",fontsize=14,fontcolor="#142b4a",margin="0.24,0.16"]
+edge [color="#6884a2",fontname="DejaVu Sans",fontsize=11,fontcolor="#40577a",arrowsize=.7]
+web [label="Vercel\nReact workspace"]
+api [label="Render · FastAPI\nSessions and permissions",fillcolor="#152c4b",fontcolor=white]
+db [label="Neon PostgreSQL\nSaved designs by owner"]
+firebase [label="Firebase Authentication\nGoogle and email sign-in"]
+ai [label="Agnes AI\nRTL proposals and explanations"]
+eda [label="Render · EDA runner\nIcarus, Verilator, Yosys, Graphviz",fillcolor="#cef5ea"]
+web -> api [label=" /auth and /api  "]
+api -> firebase [label=" verify identity  "]
+api -> db [label=" save and reopen  "]
+api -> ai [label=" approved users  "]
+api -> eda [label=" authenticated requests  "]
+}

@@ -1,6 +1,34 @@
 # ChipForge AI
 
-A student can write a shift register that passes 34 tests yet loses its value when disabled. ChipForge compares Verilog with a reference, shows the failing behavior, and lets the engineer review an Agnes AI correction before testing again.
+[Open ChipForge AI](https://chipforge-ai-nnia.vercel.app/) · [90-second demo script](submission/Guide.md) · [Local demo video](submission/Local-demo.mp4)
+
+A 4-bit shift register passed all 34 sampled checks and still lost data when disabled. ChipForge found a failing sequence with Yosys. Students can inspect that sequence, compare a proposed Verilog repair with their code and see what changed before accepting it.
+
+## Try it as a judge
+
+Sign in with Google. Choose **4-bit counter**, select **Load bug** and run verification. Find the first clock edge where enable is low but the output changes. Select **Reset** and verify again. The reference design should pass 22 checks. Free Render services can take a minute or more to wake up.
+
+Public preview allows reference designs and built-in Load bug examples. Approved accounts can also run custom RTL, try the hidden shift-register fault and request Agnes AI repairs. A repair must pass simulation and the supported formal check before the review dialog offers to apply it.
+
+## What the checker found
+
+| Local experiment | Result |
+|---|---:|
+| Supported circuit configurations | 21 |
+| Passing reference samples | 2,439 |
+| Deliberately faulty variants that compiled | 22 of 22 |
+| Faults caught by simulation | 21 of 22 |
+| Faults caught with simulation and formal checks | 22 of 22 |
+
+[Raw runs](benchmarks/results/checker-study.json) measure detection on seeded examples. AI repair accuracy and general correctness remain separate questions.
+
+## Cloud architecture
+
+![Vercel, Render, Firebase, Neon and Agnes](docs/cloud.svg)
+
+Vercel forwards the browser's API requests to FastAPI. Firebase authenticates users. Neon stores design snapshots by account. The backend sends permitted circuits to a separate Render worker and checks access before calling Agnes.
+
+Keep PUBLIC_PREVIEW=1 and populate ALLOWED_UIDS with trusted Firebase UIDs for the hosted preview. Keep DATABASE_URL and AGNES_API_KEY on the backend. WORKER_SECRET is shared only between the two Render services. The worker exposes GET /health and authenticated POST /verify. The browser never needs the worker secret.
 
 **Code Red 2026 · Track 3 · Chip Design and Verification**  
 [Challenge](https://www.codered26.xyz/tracks/track-3/problems/ps-1) · [Demo](docs/DEMO.md) · [Firebase](docs/FIREBASE.md) · [Testing](docs/TESTING.md) · [Submission](submission/Guide.md)
@@ -9,14 +37,17 @@ A student can write a shift register that passes 34 tests yet loses its value wh
 
 ## Run on Windows
 
-Start Docker Desktop in Linux containers mode. Use a recent Docker Compose v2 with --wait support. Extract the complete archive, open its chipforge-ai folder in VS Code and run the following in PowerShell from the directory containing docker-compose.yml.
+Start Docker Desktop in Linux containers mode. Use a recent Docker Compose v2 with --wait support. Install Node 24 and Python 3, open the cloned repository in VS Code and run the following in PowerShell from the directory containing docker-compose.yml.
 
 ```powershell
+$env:WORKER_SECRET = python -c "import secrets; print(secrets.token_hex(32))"
+npm --prefix frontend ci
+npm --prefix frontend run build
 docker compose up -d --build --wait --wait-timeout 180
 Start-Process "http://127.0.0.1:8081"
 ```
 
-The React build is included. The first image build needs internet access. Allow time for Debian packages. If an older ChipForge instance owns port 8081, stop that instance first. Use a new extraction directory. The final release needs no earlier updates.
+Keep the same PowerShell session for subsequent commands. The first image build needs internet access. Allow time for Debian packages. If an older ChipForge instance owns port 8081, stop that instance first. Use a new extraction directory. The final release needs no earlier updates.
 
 **Quick demo.** With no .env, select Open local demo. This is a shared local workspace with no password protection. Choose 4-bit shift register, Load hidden fault, then Run verification. Look for 34/34 and a counterexample in Formal & cells. Approval should be unavailable. Reset and test again.
 
@@ -47,7 +78,7 @@ Follow [the test procedure](docs/TESTING.md). The packaged local study compares 
 
 ## Deployment and troubleshooting
 
-This is a private, single-host engineering prototype. See [deployment notes](docs/DEPLOYMENT.md). Do not expose the simulator to untrusted public submissions.
+The following commands apply to the local Docker Compose setup. See [deployment notes](docs/DEPLOYMENT.md). Do not expose the simulator to untrusted public submissions.
 
 ```powershell
 docker compose ps

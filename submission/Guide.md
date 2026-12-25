@@ -1,8 +1,26 @@
 # ChipForge AI · submission guide
 
-## Abstract
+[Live site](https://chipforge-ai-nnia.vercel.app/) · [GitHub](https://github.com/adithyasp1668-a11y/chipforge-ai) · [Checker results](../benchmarks/results/checker-study.json)
 
-Junior hardware designers can spend hours inspecting code that compiles but violates a requirement. ChipForge AI turns a supported design brief into a reviewable Verilog proposal through Agnes AI. Icarus simulates the circuit. An independent Python reference model checks each sample. Yosys compares the candidate with reference RTL and can find failures outside the simulated sequence. Engineers inspect differences, decide whether to run a proposed correction and export the evidence. In a local study, simulation caught 21 of 22 deliberately constructed logic faults. A bounded formal check exposed the remaining fault. The experiment measures the checker. Live AI benefits must be measured separately.
+## 90-second recording script
+
+Before recording, sign in with an approved account. Wake the runner with a reference verification. Record only the app window. Allow time for real responses and label any cuts.
+
+**0–15 seconds · Show the counter.** “A counter should hold its value when enable is low. This Verilog compiles, but can we trust it?” Choose 4-bit counter, Load bug and Run verification.
+
+**15–35 seconds · Show the first mismatch.** “The expected value stays fixed. The observed value increments. The faulty branch runs even when counting is disabled.” Point to the enable signal and the two values in the test table.
+
+**35–60 seconds · Review the proposed change.** Select Suggest a fix and show the comparison. “Agnes receives the failure evidence. ChipForge checks its proposed change before I replace the design.” Read the actual result. If the proposal fails, show the block and restore the reference using Reset. If it passes, apply it and show the rerun.
+
+**60–80 seconds · Show the stronger test.** Select 4-bit shift register, Load hidden fault and Run verification. “All 34 samples pass. The formal check finds a sequence the simulation missed. A disabled register holding four ones clears itself.” Show the witness and blocked approval.
+
+**80–90 seconds · Close on the report.** “Simulation found 21 of 22 planted faults. Formal checking found the last one. The engineer can export the evidence and decide what to change.”
+
+For a public account, use Load bug and Reset on the counter. Show the [recorded example](Local-demo.mp4) for the hidden fault. A live AI demonstration requires an approved account.
+
+## Submission abstract
+
+Junior hardware designers can spend hours inspecting code that compiles but violates a requirement. ChipForge AI turns a supported design brief into a reviewable Verilog proposal through Agnes AI. Icarus simulates the circuit. An independent Python reference model checks each sample. Yosys compares the candidate with reference RTL and can find failures outside the simulated sequence. Engineers inspect differences, review independently tested corrections and export the evidence. In a local study, simulation caught 21 of 22 deliberately constructed logic faults. A bounded formal check exposed the remaining fault. The experiment measures the checker. Live AI benefits must be measured separately.
 
 ## Presenter checklist
 
