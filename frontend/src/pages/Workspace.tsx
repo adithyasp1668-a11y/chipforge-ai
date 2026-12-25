@@ -146,7 +146,9 @@ export default function Workspace({ cfg, project, setReport }: any) {
       ms: r.ms,
     });
   }
+  const restricted = cfg.preview && code !== d.code && code !== d.faulty;
   async function run() {
+    if (restricted) return;
     wait("Verifying…");
     err("");
     tell("");
@@ -248,7 +250,7 @@ export default function Workspace({ cfg, project, setReport }: any) {
           {d.clock ? "Sequential" : "Combinational"}
         </span>
         <div className="right">
-          <Copilot
+          {!cfg.preview && <Copilot
             key={revision + "-" + (r?.ms ?? error)}
             cfg={cfg}
             name={name}
@@ -264,7 +266,7 @@ export default function Workspace({ cfg, project, setReport }: any) {
               label("");
               replace(cfg.circuits[info.name].code, "Confirmed contract");
             }}
-          />
+          />}
         </div>
         <button onClick={() => saving(true)}>
           <Save />
@@ -274,7 +276,7 @@ export default function Workspace({ cfg, project, setReport }: any) {
           <Download />
           Export RTL
         </button>
-        <button className="accent" disabled={!!busy} onClick={run}>
+        <button className="accent" disabled={!!busy || restricted} onClick={run}>
           <Play fill="currentColor" />
           {busy || "Run verification"}
         </button>
@@ -330,6 +332,11 @@ export default function Workspace({ cfg, project, setReport }: any) {
             {d.requirements.join(" · ")}
           </details>
           <hr />
+          {cfg.preview ? <div role="status">
+            <h3>Public preview</h3>
+            <p>Run a reference circuit or select Load bug to investigate a failure. Save and export your edits. AI and custom verification require owner approval.</p>
+            {restricted && <strong>Save your edits before choosing Reset or Load bug to run checks.</strong>}
+          </div> : <>
           <div className="row">
             <Sparkles color="#7655d6" />
             <h3>Agnes AI</h3>
@@ -368,6 +375,7 @@ export default function Workspace({ cfg, project, setReport }: any) {
               Suggest a fix · {repairs.current.length}/3 used
             </button>
           )}
+          </>}
           {!!repairs.current.length && (
             <div className="repair">
               <b>Repair history</b>

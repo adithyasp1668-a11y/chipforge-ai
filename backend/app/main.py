@@ -18,6 +18,16 @@ async def protect(request, call_next):
         if not entry:
             return JSONResponse({"error": "Sign in again to continue."}, 401)
         request.state.owner = entry["user"]["id"]
+        request.state.preview = entry["user"].get("preview", False)
+        if request.state.preview:
+            if path not in {"/api/catalog", "/api/benchmark", "/api/projects", "/api/verify"}:
+                return JSONResponse({"error": "AI requires owner approval."}, 403)
+            if request.method == "POST":
+                try:
+                    throttle((request.state.owner, "preview"), 6)
+                    throttle(("all-preview", path), 20)
+                except HTTPException as exc:
+                    return JSONResponse({"error": exc.detail}, 429)
         if path in ("/api/agnes", "/api/extract", "/api/assistant", "/api/verify"):
             try:
                 throttle((request.state.owner, "tools"), 24)

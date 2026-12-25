@@ -60,7 +60,7 @@ function App({ user, logout }: any) {
         </nav>
         <small className="right">
           <i className={cfg.online ? "online" : ""} />{" "}
-          {cfg.online ? "Agnes configured" : "Local mode"}
+          {user.preview ? "Public preview" : cfg.online ? "Agnes configured" : "Local mode"}
         </small>
         <button onClick={() => go(5)} title="Help">
           <CircleHelp />
@@ -73,7 +73,7 @@ function App({ user, logout }: any) {
         <div hidden={page !== 0}>
           <Workspace
             key={project?.id}
-            cfg={cfg}
+            cfg={{...cfg, preview: user.preview}}
             project={project}
             setReport={report}
           />

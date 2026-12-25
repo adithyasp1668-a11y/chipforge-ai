@@ -91,6 +91,10 @@ class Credentials(BaseModel):
     password: str = Field(default="", max_length=512)
 
 
+def public_preview():
+    return os.getenv("PUBLIC_PREVIEW") == "1" and mode() == "firebase"
+
+
 @auth.get("/session")
 def state(req: Request):
     entry = session(req)
@@ -101,7 +105,8 @@ def state(req: Request):
                     authDomain=os.environ["FIREBASE_PROJECT_ID"] + ".firebaseapp.com")
         if mode() == "firebase" else None,
         user=entry["user"] if entry else None,
-        signup=not bool(os.getenv("ALLOWED_UIDS", "").strip()),
+        preview=public_preview(),
+        signup=not public_preview() and not bool(os.getenv("ALLOWED_UIDS", "").strip()),
     )
 
 
@@ -121,7 +126,7 @@ def login(action: str, item: Credentials, req: Request, res: Response):
         allowed = set(
             x.strip() for x in os.getenv("ALLOWED_UIDS", "").split(",") if x.strip()
         )
-        if allowed and action == "register":
+        if (allowed or public_preview()) and action == "register":
             raise HTTPException(403, "Registration disabled.")
         email = item.email.strip()
         if action == "google":
@@ -151,11 +156,15 @@ def login(action: str, item: Credentials, req: Request, res: Response):
         uid = data.get("localId")
         if not uid or not data.get("idToken"):
             raise HTTPException(401, "Firebase sign-in failed.")
-        if allowed and uid not in allowed:
+        limited = public_preview() and uid not in allowed
+        if uid not in allowed and (allowed or public_preview()) and not (
+            limited and action == "google"
+        ):
             raise HTTPException(403, "Ask the project owner for access.")
         identity = os.environ["FIREBASE_PROJECT_ID"] + "/" + uid
         user = {
             "id": hashlib.sha256(identity.encode()).hexdigest(),
+            "preview": limited,
             "email": data.get("email", email),
         }
     else:

@@ -23,7 +23,13 @@ def catalog():
 
 
 @api.post("/verify")
-def check(item: Design):
+def check(item: Design, request: Request):
+    if request.state.preview:
+        circuit = contracts().get(item.name)
+        if not circuit or item.code not in (circuit["code"], circuit["faulty"]):
+            from fastapi import HTTPException
+            raise HTTPException(403, "Preview supports only Reset or Load bug designs.")
+
     result = verify(item.name, item.code)
     result["checks"] = summary(result["rows"])
     return result

@@ -13,6 +13,7 @@ jobs:
           node-version: 24
       - run: npm ci && npm run build
         working-directory: frontend
+      - run: echo "WORKER_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - run: docker compose up --build -d --wait
       - run: docker compose exec -T studio python3 -m unittest discover -s backend/tests
       - run: docker compose exec -T -w /app runner python3 -m unittest discover -s verification/test_suites

@@ -203,7 +203,7 @@ export function Access({ studio: Studio }: any) {
                   ? "Enter your account email to request a reset link."
                   : register
                     ? "Save designs in your own workspace."
-                    : "Sign in to open your workspace."}
+                    : session.preview ? "Use Google to try sample circuits. AI and custom verification require approval." : "Sign in to open your workspace."}
               </p>
               <form
                 key={action}
