@@ -3,15 +3,15 @@
   "rewrites": [
     {
       "source": "/auth/:path*",
-      "destination": "https://chipforge-ai.onrender.com/auth/:path*"
+      "destination": "https://chipforge-backend-adithya1668.onrender.com/auth/:path*"
     },
     {
       "source": "/api/:path*",
-      "destination": "https://chipforge-ai.onrender.com/api/:path*"
+      "destination": "https://chipforge-backend-adithya1668.onrender.com/api/:path*"
     },
     {
       "source": "/health",
-      "destination": "https://chipforge-ai.onrender.com/health"
+      "destination": "https://chipforge-backend-adithya1668.onrender.com/health"
     }
   ]
 }
