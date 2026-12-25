@@ -1,3 +1,7 @@
+import { initializeApp, getApps } from "@firebase/app";
+import { initializeAuth, inMemoryPersistence, browserPopupRedirectResolver,
+  GoogleAuthProvider, signInWithPopup, signOut } from "@firebase/auth";
+
 import { useState, useEffect } from "react";
 import { ArrowRight, LockKeyhole, Eye, EyeOff } from "lucide-react";
 import { setOwner } from "../store/history";
@@ -52,6 +56,31 @@ export function Access({ studio: Studio }: any) {
       window.removeEventListener("focus", reload);
     };
   }, []);
+  async function googleLogin() {
+    wait(true);
+    fail("");
+    say("");
+    try {
+      const app = getApps().find(a => a.name === "chipforge") ??
+        initializeApp(session.google, "chipforge");
+      const client = initializeAuth(app, {
+        persistence: inMemoryPersistence,
+        popupRedirectResolver: browserPopupRedirectResolver,
+      });
+      const result = await signInWithPopup(client, new GoogleAuthProvider());
+      try {
+        await submit("google", { idToken: await result.user.getIdToken() });
+      } finally {
+        await signOut(client);
+      }
+    } catch (e) {
+      fail(e.code === "auth/unauthorized-domain"
+        ? "Add this domain to Firebase Authentication authorized domains."
+        : "Google sign-in did not finish. Check pop-ups and try again. " + (e.code || ""));
+    } finally {
+      wait(false);
+    }
+  }
   async function submit(a: string, values: object = {}) {
     wait(true);
     fail("");
@@ -174,7 +203,7 @@ export function Access({ studio: Studio }: any) {
                   ? "Enter your account email to request a reset link."
                   : register
                     ? "Save designs in your own workspace."
-                    : "Use your Firebase email and password to continue."}
+                    : "Sign in to open your workspace."}
               </p>
               <form
                 key={action}
@@ -244,6 +273,12 @@ export function Access({ studio: Studio }: any) {
                         : "Sign in"}{" "}
                   <ArrowRight />
                 </button>
+                {action === "login" && session.google && (
+                  <button type="button" disabled={pending} onClick={googleLogin}
+                    style={{background:"white",color:"#253454",border:"1px solid #cbd5e1",padding:12,borderRadius:10,fontWeight:600}}>
+                    Continue with Google
+                  </button>
+                )}
               </form>
               {(reset || register || session.signup) && (
                 <button

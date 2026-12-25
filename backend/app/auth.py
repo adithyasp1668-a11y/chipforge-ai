@@ -86,6 +86,7 @@ def exchange(action, payload):
 
 
 class Credentials(BaseModel):
+    idToken: str = Field(default="", max_length=8192)
     email: str = Field(default="", max_length=254)
     password: str = Field(default="", max_length=512)
 
@@ -95,6 +96,10 @@ def state(req: Request):
     entry = session(req)
     return dict(
         mode=mode(),
+        google=dict(apiKey=os.environ["FIREBASE_WEB_API_KEY"],
+                    projectId=os.environ["FIREBASE_PROJECT_ID"],
+                    authDomain=os.environ["FIREBASE_PROJECT_ID"] + ".firebaseapp.com")
+        if mode() == "firebase" else None,
         user=entry["user"] if entry else None,
         signup=not bool(os.getenv("ALLOWED_UIDS", "").strip()),
     )
@@ -112,26 +117,37 @@ def login(action: str, item: Credentials, req: Request, res: Response):
     current = mode()
     if current == "demo" and action == "demo":
         user = {"id": "local", "email": "Local demo"}
-    elif current == "firebase" and action in ("login", "register", "reset"):
+    elif current == "firebase" and action in ("login", "register", "reset", "google"):
         allowed = set(
             x.strip() for x in os.getenv("ALLOWED_UIDS", "").split(",") if x.strip()
         )
         if allowed and action == "register":
             raise HTTPException(403, "Registration disabled.")
         email = item.email.strip()
-        if "@" not in email:
-            raise HTTPException(400, "Enter a valid email.")
-        if action == "reset":
-            exchange("sendOobCode", dict(requestType="PASSWORD_RESET", email=email))
-            return {"ok": True}
-        if not item.password or (action == "register" and len(item.password) < 8):
-            raise HTTPException(
-                400, "Choose at least eight characters for a new password."
+        if action == "google":
+            if not item.idToken:
+                raise HTTPException(401, "Missing Firebase token.")
+            accounts = exchange("lookup", {"idToken": item.idToken}).get("users", [])
+            account = accounts[0] if accounts else {}
+            providers = account.get("providerUserInfo", [])
+            if (account.get("disabled") or not account.get("emailVerified")
+                    or not any(p.get("providerId") == "google.com" for p in providers)):
+                raise HTTPException(401, "Sign in with a verified Google account.")
+            data = dict(account, idToken=item.idToken)
+        else:
+            if "@" not in email:
+                raise HTTPException(400, "Enter a valid email.")
+            if action == "reset":
+                exchange("sendOobCode", dict(requestType="PASSWORD_RESET", email=email))
+                return {"ok": True}
+            if not item.password or (action == "register" and len(item.password) < 8):
+                raise HTTPException(
+                    400, "Choose at least eight characters for a new password."
+                )
+            data = exchange(
+                "signUp" if action == "register" else "signInWithPassword",
+                dict(email=email, password=item.password, returnSecureToken=True),
             )
-        data = exchange(
-            "signUp" if action == "register" else "signInWithPassword",
-            dict(email=email, password=item.password, returnSecureToken=True),
-        )
         uid = data.get("localId")
         if not uid or not data.get("idToken"):
             raise HTTPException(401, "Firebase sign-in failed.")

@@ -21,6 +21,25 @@ class AccessTests(unittest.TestCase):
         self.req = SimpleNamespace(cookies={}, client=SimpleNamespace(host="unit"))
         self.item = auth.Credentials(email="test@example.org", password="test only")
 
+    @patch("backend.app.auth.exchange")
+    def test_google_access(self, exchange):
+        account = dict(localId="tester", email="test@example.org", emailVerified=True,
+                       providerUserInfo=[dict(providerId="google.com")])
+        exchange.return_value = {"users": [account]}
+        item = auth.Credentials(idToken="sample")
+        with patch.dict(os.environ, ALLOWED_UIDS="other"):
+            with self.assertRaises(HTTPException) as blocked:
+                auth.login("google", item, self.req, Response())
+            self.assertEqual(blocked.exception.status_code, 403)
+        with patch.dict(os.environ, ALLOWED_UIDS="tester"):
+            response = Response()
+            auth.login("google", item, self.req, response)
+            self.assertIn("HttpOnly", response.headers["set-cookie"])
+            exchange.assert_called_with("lookup", {"idToken": "sample"})
+        account["emailVerified"] = False
+        with self.assertRaises(HTTPException):
+            auth.login("google", item, self.req, Response())
+
     def test_no_demo_bypass(self):
         with self.assertRaises(HTTPException):
             auth.login("demo", self.item, self.req, Response())
