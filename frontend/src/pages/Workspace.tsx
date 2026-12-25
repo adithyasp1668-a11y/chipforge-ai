@@ -40,6 +40,29 @@ const tabs = [
     "Tool log",
   ],
   icons = [Activity, ListChecks, Workflow, ShieldCheck, Terminal];
+// Only choose a unique catalog match. Leave ambiguous instructions to Agnes.
+function detectCircuit(prompt: string, names: string[]) {
+  const normalize = (s: string) => s.toLowerCase()
+    .replace(/[‐‑–—-]/g, " ")
+    .replace(/\b(\d+)\s*bits?\b/g, "$1 bit")
+    .replace(/\b4\s*(?:to|:)\s*1\b/g, "4:1")
+    .replace(/\bmux\b/g, "multiplexer")
+    .replace(/\b(?:dff|d\s*flip\s*flop)\b/g, "d flip flop")
+    .replace(/\b101 (?:sequence )?detector(?: fsm)?\b/g, "101 detector fsm")
+    .replace(/\s+/g, " ").trim();
+  const text = normalize(prompt);
+  if (/\b(?:not|instead|rather|except|avoid|down|asynchronous)\b/.test(text)) return;
+  const widths = new Set(Array.from(text.matchAll(/\b(\d+) bit\b/g), m => m[1]));
+  const matches = names.filter(name => {
+    const normalized = normalize(name);
+    const size = normalized.match(/^(\d+) bit (.+)$/);
+    if (!size) return new RegExp("\\b" + normalized + "\\b").test(text);
+    return widths.size === 1 && widths.has(size[1]) &&
+      new RegExp("\\b" + size[2] + "\\b").test(text);
+  });
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 export default function Workspace({ cfg, project, setReport }: any) {
   const [name, choose] = useState(project?.name || "4-bit counter"),
     d = cfg.circuits[name];
@@ -162,15 +185,21 @@ export default function Workspace({ cfg, project, setReport }: any) {
   useEffect(() => {
     if (ai?.repair) run();
   }, [ai]);
+  const detected = detectCircuit(notes, Object.keys(cfg.circuits));
+  const [auto, setAuto] = useState(true);
+  const target = auto && detected !== name ? detected : undefined;
   async function generate(fix = false) {
     if (fix && repairs.current.length >= 3) return;
+    const next = fix ? undefined : target;
+    if (next && (source !== "Reference RTL" || code !== d.code || r || title) &&
+        !window.confirm("Switch to " + next + "? This replaces the current editor and results. Cancel to keep them.")) return;
     wait("Asking Agnes…");
     tell("");
     try {
       const answer = await api("agnes", {
-        name,
+        name: next || name,
         request: notes,
-        previous: code,
+        previous: next ? "" : code,
         code: fix ? code : "",
         failure: fix ? feedback.slice(0, 1700) : "",
       });
@@ -181,6 +210,10 @@ export default function Workspace({ cfg, project, setReport }: any) {
           feedback,
           decision: "Pending",
         });
+      if (next) {
+        switchDesign(next);
+        note(notes);
+      }
       propose({ ...answer, repair: fix ? repairs.current.length : 0 });
     } catch (e) {
       if (fix)
@@ -312,6 +345,12 @@ export default function Workspace({ cfg, project, setReport }: any) {
             placeholder="Add design instructions, e.g. use non-blocking assignments…"
             aria-label="Design instructions"
           />
+          <label style={{display:"flex",alignItems:"center",gap:8}}>
+            <input type="checkbox" style={{width:"auto"}} checked={auto} disabled={!!busy}
+              onChange={e => setAuto(e.target.checked)} />
+            Auto-select template
+          </label>
+          {target && <p role="status">Generate with <strong>{target}</strong>. Uncheck to keep {name}.</p>}
           <button
             disabled={!!busy}
             className="purple"
