@@ -1,21 +1,53 @@
-import os, urllib.request, json
+import os
+import json
+import urllib.request
+import urllib.error
 
 
 def verify(name, code):
-    url = os.getenv("WORKER")
-    if not url:
-        from ..services.verifier import verify as local
 
-        return local(name, code)
+    url = os.getenv("WORKER", "").strip()
+    secret = os.getenv("WORKER_SECRET", "")
+
+    if not url or not secret:
+        raise ValueError("EDA runner is not configured.")
+
+    payload = json.dumps({
+        "name": name,
+        "code": code
+    }).encode()
+
+    request = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "X-Worker-Secret": secret
+        },
+        method="POST"
+    )
+
     try:
         with urllib.request.urlopen(
-            url, json.dumps(dict(name=name, code=code)).encode(), timeout=40
+            request,
+            timeout=120
         ) as response:
             result = json.load(response)
-    except OSError:
+
+    except urllib.error.HTTPError as exc:
+        if exc.code == 401:
+            raise ValueError("EDA runner authentication failed.")
+
         raise ValueError(
-            "Simulation worker unavailable. Check docker compose logs runner."
+            f"EDA runner returned HTTP {exc.code}."
         )
+
+    except (OSError, TimeoutError):
+        raise ValueError(
+            "EDA runner unavailable. Please retry shortly."
+        )
+
     if "error" in result:
         raise ValueError(result["error"])
+
     return result

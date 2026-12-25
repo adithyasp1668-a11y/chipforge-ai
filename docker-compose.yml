@@ -1,7 +1,9 @@
 services:
   studio:
     build: .
-    ports: ["127.0.0.1:8081:8080"]
+    ports:
+      - "127.0.0.1:8081:8080"
+
     environment:
       AUTH_MODE: ${AUTH_MODE:-demo}
       FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
@@ -12,40 +14,74 @@ services:
       AGNES_MODEL: ${AGNES_MODEL:-agnes-3.0-flash}
       NO_PROXY: runner,localhost,127.0.0.1
       no_proxy: runner,localhost,127.0.0.1
-      WORKER: http://runner:8090/
+      WORKER: http://runner:8090/verify
+      WORKER_SECRET: ${WORKER_SECRET}
       DB: /data/projects.sqlite
       RESULTS: /data
+
     volumes:
       - projects:/data
+
     depends_on:
       runner:
         condition: service_healthy
+
     healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"
       interval: 10s
       timeout: 5s
       retries: 6
+
     restart: unless-stopped
-    networks: [default, tools]
+
+    networks:
+      - default
+      - tools
+
   runner:
     build:
       context: .
       dockerfile: eda-runner/Dockerfile
-    networks: [tools]
+
+    environment:
+      WORKER_SECRET: ${WORKER_SECRET}
+
+    networks:
+      - tools
+
     restart: unless-stopped
+
     healthcheck:
-      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1',8090), 2).close()"]
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import socket; socket.create_connection(('127.0.0.1',8090), 2).close()"
       interval: 10s
       timeout: 5s
       retries: 6
+
     read_only: true
-    cap_drop: [ALL]
-    security_opt: [no-new-privileges:true]
-    tmpfs: ["/tmp:rw,exec,size=64m"]
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    tmpfs:
+      - /tmp:rw,exec,size=64m
+
     pids_limit: 96
     mem_limit: 1g
+
 networks:
   tools:
     internal: true
+
 volumes:
   projects:
